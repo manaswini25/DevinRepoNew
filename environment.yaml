@@ -1,0 +1,22 @@
+# Devin snapshot-setup blueprint for this repo.
+initialize:
+  - run: |
+      python3 -m venv .venv
+      .venv/bin/pip install --upgrade pip
+      .venv/bin/pip install -r requirements-dev.txt
+maintenance:
+  - run: |
+      .venv/bin/pip install -r requirements-dev.txt
+knowledge:
+  - name: test
+    contents: |
+      .venv/bin/python -m pytest
+  - name: lint
+    contents: |
+      .venv/bin/python -m compileall app ui tests -q
+  - name: startup
+    contents: |
+      # API (Swagger UI at /docs):
+      .venv/bin/uvicorn app.main:app --port 8000
+      # UI:
+      .venv/bin/streamlit run ui/streamlit_app.py --server.port 8501
